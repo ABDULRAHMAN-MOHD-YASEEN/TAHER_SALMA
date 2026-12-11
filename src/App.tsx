@@ -1,89 +1,62 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 
-const INITIAL_DATA = {
+interface WeddingData {
+  title: string;
+  groom: string;
+  bride: string;
+  groomDad: string;
+  brideDad: string;
+  date: string;
+  time: string;
+  venue: string;
+  address: string;
+  phrase: string;
+  poem: string[];
+  ivory: string;
+  champagne: string;
+  gold: string;
+  dark: string;
+}
+
+const INITIAL_DATA: WeddingData = {
   title: "أفراح آل ياسين",
-    groom: "طاهر ياسين",
-      bride: "سلمي",
-        groomDad: "الأستاذ يوسف إسماعيل ياسين (أبو الطاهر)",
-          brideDad: "السيد محمد جواد جبريل (أبو يوسف)",
-            date: "2026-12-24",
-              time: "16:30",
-                venue: "صالة ميران",
-                  address: "عسقولة – بجوار مخبز الدهشان",
-                    phrase: "يتشرفان بدعوتكم لحضور حفل زفاف",
-                      poem: [
-                          "اليوم نعلن للناس فرحتنا",
-                              "في يوم تكتمل فيه سعادتنا",
-                                  "وبكل الحب نبث لهم رسالتنا",
-                                      "فأهلاً بمن جاء ولبّى دعوتنا",
-                                        ],
-                                          ivory: "#FAF7F2",
-                                            champagne: "#F2EAE0",
-                                              gold: "#B08D57",
-                                                dark: "#2C2520",
-                                                };
+  groom: "طاهر ياسين",
+  bride: "سلمي",
+  groomDad: "الأستاذ يوسف إسماعيل ياسين (أبو الطاهر)",
+  brideDad: "السيد محمد جواد جبريل (أبو يوسف)",
+  date: "2026-12-24",
+  time: "16:30",
+  venue: "صالة ميران",
+  address: "عسقولة – بجوار مخبز الدهشان",
+  phrase: "يتشرفان بدعوتكم لحضور حفل زفاف",
+  poem: [
+    "اليوم نعلن للناس فرحتنا",
+    "في يوم تكتمل فيه سعادتنا",
+    "وبكل الحب نبث لهم رسالتنا",
+    "فأهلاً بمن جاء ولبّى دعوتنا",
+  ],
+  ivory: "#FAF7F2",
+  champagne: "#F2EAE0",
+  gold: "#B08D57",
+  dark: "#2C2520",
+};
 
-                                                function getTimeLeft(dateStr: string, timeStr: string) {
-                                                  const target = new Date(`${dateStr}T${timeStr}:00`).getTime();
-                                                    const diff = Math.max(0, target - Date.now());
-                                                      return {
-                                                          days: Math.floor(diff / 86400000),
-                                                              hours: Math.floor((diff / 3600000) % 24),
-                                                                  minutes: Math.floor((diff / 60000) % 60),
-                                                                      seconds: Math.floor((diff / 1000) % 60),
-                                                                        };
-                                                                        }
+function getTimeLeft(dateStr: string, timeStr: string) {
+  const target = new Date(`${dateStr}T${timeStr}:00`).getTime();
+  const diff = Math.max(0, target - Date.now());
+  return {
+    days: Math.floor(diff / 86400000),
+    hours: Math.floor((diff / 3600000) % 24),
+    minutes: Math.floor((diff / 60000) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
+  };
+}
 
-                                                                        export function App() {
-                                                                          const [data, setData] = useState(() => {
-                                                                              try {
-                                                                                    const saved = localStorage.getItem("yassen_wedding_v2");
-                                                                                          return saved ? { ...INITIAL_DATA, ...JSON.parse(saved) } : INITIAL_DATA;
-                                                                                              } catch {
-                                                                                                    return INITIAL_DATA;
-                                                                                                        }
-                                                                                                          });
-
-                                                                                                            const [openSettings, setOpenSettings] = useState(false);
-                                                                                                              const [left, setLeft] = useState(() => getTimeLeft(data.date, data.time));
-
-                                                                                                                useEffect(() => {
-                                                                                                                    try {
-                                                                                                                          localStorage.setItem("yassen_wedding_v2", JSON.stringify(data));
-                                                                                                                              } catch {}
-                                                                                                                                }, [data]);
-
-                                                                                                                                  useEffect(() => {
-                                                                                                                                      setLeft(getTimeLeft(data.date, data.time));
-                                                                                                                                          const id = setInterval(() => setLeft(getTimeLeft(data.date, data.time)), 1000);
-                                                                                                                                              return () => clearInterval(id);
-                                                                                                                                                }, [data.date, data.time]);
-
-                                                                                                                                                  const dateText = new Intl.DateTimeFormat("ar-EG", {
-                                                                                                                                                      weekday: "long",
-                                                                                                                                                          day: "numeric",
-                                                                                                                                                              month: "long",
-                                                                                                                                                                  year: "numeric",
-                                                                                                                                                                    }).format(new Date(`${data.date}T12:00:00`));
-
-                                                                                                                                                                      const units = [
-                                                                                                                                                                          { label: "يوم", val: left.days },
-                                                                                                                                                                              { label: "ساعة", val: left.hours },
-                                                                                                                                                                                  { label: "دقيقة", val: left.minutes },
-                                                                                                                                                                                      { label: "ثانية", val: left.seconds },
-                                                                                                                                                                                        ];
-
-                                                                                                                                                                                          return (
-                                                                                                                                                                                              <div
-                                                                                                                                                                                                    dir="rtl"
-                                                                                                                                                                                                          className="min-h-screen w-full overflow-x-hidden transition-colors duration-500"
-                                                                                                                                                                                                                style={{ backgroundColor: data.ivory, color: data.dark, fontFamily: "'Tajawal', sans-serif" }}
-                                                                                                                                                                                                                    >
-                                                                                                                                                                                                                          {/* القسم الأول: غلاف الدعوة */}
-                                                                                                                                                                                                                                <section
-                                                                                                                                                                                                                                        className="min-h-screen flex items-center justify-center px-4 py-12"
-                                                                                                                                                                                                                                                style={{ background: `radial-gradient(circle at top, ${data.champagne}, ${data.ivory} 75%)` }}
-                                                                                                                                                                                                                                                      >
+export function App() {
+  const [data, setData] = useState<WeddingData>(() => {
+    try {
+      const saved = localStorage.getItem("yassen_wedding_v2");
+      >
                                                                                                                                                                                                                                                               <div
                                                                                                                                                                                                                                                                         className="w-full max-w-2xl rounded-2xl border p-7 sm:p-12 text-center shadow-lg transition-all duration-700"
                                                                                                                                                                                                                                                                                   style={{ backgroundColor: "rgba(255,253,250,0.88)", borderColor: `${data.gold}66` }}
