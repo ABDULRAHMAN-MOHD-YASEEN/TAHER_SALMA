@@ -26,7 +26,7 @@ const INITIAL_DATA: WeddingData = {
   brideDad: "السيد محمد جواد جبريل (أبو يوسف)",
   date: "2026-12-24",
   time: "16:30",
-  venue: "صالة ميران",
+  venue: "صالة ميرال",
   address: "عسقولة – بجوار مخبز الدهشان",
   phrase: "يتشرفان بدعوتكم لحضور حفل زفاف",
   poem: [
