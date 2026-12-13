@@ -3,9 +3,7 @@ import { useState, useEffect } from "react";
 interface WeddingData {
   title: string;
   groom: string;
-  bride: string;
   groomDad: string;
-  brideDad: string;
   date: string;
   time: string;
   venue: string;
@@ -21,14 +19,12 @@ interface WeddingData {
 const INITIAL_DATA: WeddingData = {
   title: "أفراح آل ياسين",
   groom: "طاهر ياسين",
-  bride: "سلمي",
   groomDad: "الأستاذ يوسف إسماعيل ياسين (أبو الطاهر)",
-  brideDad: "السيد محمد جواد جبريل (أبو يوسف)",
   date: "2026-12-23",
   time: "18:30",
   venue: "منزل والد العريس",
   address: "الزيتون - شارع النديم - بجوار سوبرماركت منصور",
-  phrase: "يتشرفان بدعوتكم لحضور سهرة الشباب",
+  phrase: "يتشرف بدعوتكم لحضور سهرة الشباب",
   poem: [
     "حُضورُكُم يُضفي عَلَينا بَهجَةً",
     "وَالوَصلُ بَينَ الصَّحبِ أَجمَلُ عِيدِ",
@@ -36,7 +32,7 @@ const INITIAL_DATA: WeddingData = {
   ivory: "#FAF6EE",      // كريمي دافئ للخلفية
   champagne: "#EFE7D6",  // كريمي أغمق للتدرجات والبطاقات
   gold: "#B89758",       // ذهبي مطفي
-  dark: "#0F3D2E",       // أخضر زمردي داكن للنصوص والعناصر الأساسية
+  dark: "#0F3D2E",       // أخضر زمردي داكن
 };
 
 function getTimeLeft(dateStr: string, timeStr: string) {
@@ -108,48 +104,33 @@ export function App() {
           </h1>
 
           <div
-            className="my-7 p-5 rounded-xl border"
+            className="my-7 p-6 rounded-xl border"
             style={{
               backgroundColor: `${data.champagne}75`,
               borderColor: `${data.gold}50`,
             }}
           >
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6">
+            <div className="flex flex-col items-center justify-center">
+              <span className="text-xs font-semibold mb-1" style={{ color: data.gold }}>
+                العريس
+              </span>
               <span
-                className="text-3xl sm:text-5xl font-bold"
+                className="text-4xl sm:text-6xl font-bold"
                 style={{ fontFamily: "'Aref Ruqaa', serif", color: data.dark }}
               >
                 {data.groom}
               </span>
-              <span className="text-2xl font-bold" style={{ color: data.gold }}>
-                &amp;
-              </span>
-              <span
-                className="text-3xl sm:text-5xl font-bold"
-                style={{ fontFamily: "'Aref Ruqaa', serif", color: data.dark }}
-              >
-                {data.bride}
-              </span>
             </div>
 
-            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div className="mt-5 max-w-md mx-auto text-sm">
               <div
-                className="p-2.5 rounded-lg bg-white/85 border"
+                className="p-3 rounded-lg bg-white/85 border"
                 style={{ borderColor: `${data.gold}35` }}
               >
-                <span className="block text-xs opacity-75" style={{ color: data.gold }}>
+                <span className="block text-xs opacity-75 mb-0.5" style={{ color: data.gold }}>
                   والد العريس
                 </span>
-                <span className="font-semibold">{data.groomDad}</span>
-              </div>
-              <div
-                className="p-2.5 rounded-lg bg-white/85 border"
-                style={{ borderColor: `${data.gold}35` }}
-              >
-                <span className="block text-xs opacity-75" style={{ color: data.gold }}>
-                  والد العروس
-                </span>
-                <span className="font-semibold">{data.brideDad}</span>
+                <span className="font-semibold text-base">{data.groomDad}</span>
               </div>
             </div>
           </div>
@@ -211,8 +192,8 @@ export function App() {
           >
             ليلة السهرة
           </h2>
-          <p className="mt-2 text-lg font-medium" style={{ fontFamily: "'Amiri', serif", color: data.gold }}>
-            {data.groom} &amp; {data.bride}
+          <p className="mt-2 text-xl font-bold" style={{ fontFamily: "'Amiri', serif", color: data.gold }}>
+            {data.groom}
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 my-8">
@@ -271,4 +252,3 @@ export function App() {
 }
 
 export default App;
-                
