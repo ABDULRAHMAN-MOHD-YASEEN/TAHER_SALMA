@@ -24,21 +24,19 @@ const INITIAL_DATA: WeddingData = {
   bride: "سلمي",
   groomDad: "الأستاذ يوسف إسماعيل ياسين (أبو الطاهر)",
   brideDad: "السيد محمد جواد جبريل (أبو يوسف)",
-  date: "2026-12-24",
-  time: "16:30",
-  venue: "صالة ميرال",
-  address: "عسقولة – بجوار مخبز الدهشان",
-  phrase: "يتشرفان بدعوتكم لحضور حفل زفاف",
+  date: "2026-12-23",
+  time: "18:30",
+  venue: "منزل والد العريس",
+  address: "الزيتون - شارع النديم - بجوار سوبرماركت منصور",
+  phrase: "يتشرفان بدعوتكم لحضور سهرة الشباب",
   poem: [
-    "اليوم نعلن للناس فرحتنا",
-    "في يوم تكتمل فيه سعادتنا",
-    "وبكل الحب نبث لهم رسالتنا",
-    "فأهلاً بمن جاء ولبّى دعوتنا",
+    "حُضورُكُم يُضفي عَلَينا بَهجَةً",
+    "وَالوَصلُ بَينَ الصَّحبِ أَجمَلُ عِيدِ",
   ],
-  ivory: "#FAF7F2",
-  champagne: "#F2EAE0",
-  gold: "#B08D57",
-  dark: "#2C2520",
+  ivory: "#FAF6EE",      // كريمي دافئ للخلفية
+  champagne: "#EFE7D6",  // كريمي أغمق للتدرجات والبطاقات
+  gold: "#B89758",       // ذهبي مطفي
+  dark: "#0F3D2E",       // أخضر زمردي داكن للنصوص والعناصر الأساسية
 };
 
 function getTimeLeft(dateStr: string, timeStr: string) {
@@ -95,16 +93,16 @@ export function App() {
         <div
           className="w-full max-w-2xl rounded-2xl border p-7 sm:p-12 text-center shadow-lg"
           style={{
-            backgroundColor: "rgba(255,253,250,0.88)",
-            borderColor: `${data.gold}66`,
+            backgroundColor: "rgba(255, 253, 248, 0.92)",
+            borderColor: `${data.gold}80`,
           }}
         >
-          <p className="text-xs tracking-widest mb-2" style={{ color: data.gold }}>
+          <p className="text-xs tracking-widest mb-2 font-semibold" style={{ color: data.gold }}>
             ✦ بسم الله الرحمن الرحيم ✦
           </p>
           <h1
             className="text-3xl sm:text-5xl font-bold"
-            style={{ fontFamily: "'Aref Ruqaa', serif", color: data.gold }}
+            style={{ fontFamily: "'Aref Ruqaa', serif", color: data.dark }}
           >
             {data.title}
           </h1>
@@ -112,50 +110,60 @@ export function App() {
           <div
             className="my-7 p-5 rounded-xl border"
             style={{
-              backgroundColor: `${data.champagne}80`,
-              borderColor: `${data.gold}35`,
+              backgroundColor: `${data.champagne}75`,
+              borderColor: `${data.gold}50`,
             }}
           >
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6">
               <span
                 className="text-3xl sm:text-5xl font-bold"
-                style={{ fontFamily: "'Aref Ruqaa', serif" }}
+                style={{ fontFamily: "'Aref Ruqaa', serif", color: data.dark }}
               >
                 {data.groom}
               </span>
-              <span className="text-2xl" style={{ color: data.gold }}>
+              <span className="text-2xl font-bold" style={{ color: data.gold }}>
                 &amp;
               </span>
               <span
                 className="text-3xl sm:text-5xl font-bold"
-                style={{ fontFamily: "'Aref Ruqaa', serif" }}
+                style={{ fontFamily: "'Aref Ruqaa', serif", color: data.dark }}
               >
                 {data.bride}
               </span>
             </div>
 
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-              <div className="p-2.5 rounded-lg bg-white/75 border border-[#B08D57]/20">
-                <span className="block text-xs opacity-70">والد العريس</span>
-                <span className="font-medium">{data.groomDad}</span>
+              <div
+                className="p-2.5 rounded-lg bg-white/85 border"
+                style={{ borderColor: `${data.gold}35` }}
+              >
+                <span className="block text-xs opacity-75" style={{ color: data.gold }}>
+                  والد العريس
+                </span>
+                <span className="font-semibold">{data.groomDad}</span>
               </div>
-              <div className="p-2.5 rounded-lg bg-white/75 border border-[#B08D57]/20">
-                <span className="block text-xs opacity-70">والد العروس</span>
-                <span className="font-medium">{data.brideDad}</span>
+              <div
+                className="p-2.5 rounded-lg bg-white/85 border"
+                style={{ borderColor: `${data.gold}35` }}
+              >
+                <span className="block text-xs opacity-75" style={{ color: data.gold }}>
+                  والد العروس
+                </span>
+                <span className="font-semibold">{data.brideDad}</span>
               </div>
             </div>
           </div>
 
           <p
-            className="text-lg sm:text-xl font-medium mb-4"
-            style={{ fontFamily: "'Amiri', serif" }}
+            className="text-xl sm:text-2xl font-bold mb-4"
+            style={{ fontFamily: "'Amiri', serif", color: data.dark }}
           >
             {data.phrase}
           </p>
 
           <div
-            className="space-y-2 text-lg sm:text-2xl my-5"
-            style={{ fontFamily: "'Amiri', serif" }}
+            className="space-y-2 text-lg sm:text-2xl my-5 font-medium"
+            style={{ fontFamily: "'Amiri', serif", color: data.dark }}
           >
             {data.poem.map((line: string, i: number) => (
               <p key={i}>{line}</p>
@@ -163,19 +171,19 @@ export function App() {
           </div>
 
           <div
-            className="mt-6 inline-flex flex-wrap items-center justify-center gap-2 px-5 py-2.5 rounded-full border bg-white text-sm font-medium"
-            style={{ borderColor: `${data.gold}66` }}
+            className="mt-6 inline-flex flex-wrap items-center justify-center gap-2 px-5 py-2.5 rounded-full border bg-white text-sm font-semibold"
+            style={{ borderColor: `${data.gold}70`, color: data.dark }}
           >
             <span>📅 {dateText}</span>
-            <span>•</span>
+            <span style={{ color: data.gold }}>•</span>
             <span>⏰ {data.time}</span>
           </div>
 
           <div className="mt-6">
             <a
               href="#countdown"
-              className="inline-block px-6 py-2.5 rounded-full text-sm font-medium text-white shadow"
-              style={{ backgroundColor: data.gold }}
+              className="inline-block px-7 py-2.5 rounded-full text-sm font-semibold shadow transition-opacity hover:opacity-90"
+              style={{ backgroundColor: data.dark, color: data.ivory, border: `1px solid ${data.gold}` }}
             >
               العدّاد التنازلي والتفاصيل ↓
             </a>
@@ -193,17 +201,17 @@ export function App() {
         <div
           className="w-full max-w-2xl rounded-2xl border p-7 sm:p-12 text-center shadow-lg"
           style={{
-            backgroundColor: "rgba(255,253,250,0.9)",
-            borderColor: `${data.gold}66`,
+            backgroundColor: "rgba(255, 253, 248, 0.92)",
+            borderColor: `${data.gold}80`,
           }}
         >
           <h2
             className="text-3xl sm:text-5xl font-bold"
-            style={{ fontFamily: "'Aref Ruqaa', serif", color: data.gold }}
+            style={{ fontFamily: "'Aref Ruqaa', serif", color: data.dark }}
           >
-            ليلة العمر
+            ليلة السهرة
           </h2>
-          <p className="mt-2 text-lg" style={{ fontFamily: "'Amiri', serif" }}>
+          <p className="mt-2 text-lg font-medium" style={{ fontFamily: "'Amiri', serif", color: data.gold }}>
             {data.groom} &amp; {data.bride}
           </p>
 
@@ -211,8 +219,11 @@ export function App() {
             {units.map((u) => (
               <div
                 key={u.label}
-                className="rounded-xl border bg-white py-5 px-3 shadow-sm"
-                style={{ borderColor: `${data.gold}45` }}
+                className="rounded-xl border py-5 px-3 shadow-sm"
+                style={{
+                  backgroundColor: data.dark,
+                  borderColor: data.gold,
+                }}
               >
                 <div
                   className="text-3xl sm:text-5xl font-bold tabular-nums"
@@ -220,33 +231,35 @@ export function App() {
                 >
                   {String(u.val).padStart(2, "0")}
                 </div>
-                <div className="mt-1.5 text-sm opacity-80">{u.label}</div>
+                <div className="mt-1.5 text-sm font-medium" style={{ color: data.ivory }}>
+                  {u.label}
+                </div>
               </div>
             ))}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-right text-sm">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-right text-sm font-medium">
             <div
-              className="p-3.5 rounded-xl border bg-white/75"
-              style={{ borderColor: `${data.gold}35` }}
+              className="p-3.5 rounded-xl border bg-white/85"
+              style={{ borderColor: `${data.gold}50` }}
             >
               📅 {dateText}
             </div>
             <div
-              className="p-3.5 rounded-xl border bg-white/75"
-              style={{ borderColor: `${data.gold}35` }}
+              className="p-3.5 rounded-xl border bg-white/85"
+              style={{ borderColor: `${data.gold}50` }}
             >
-              ⏰ الساعة {data.time}
+              ⏰ الساعة {data.time} مساءً
             </div>
             <div
-              className="p-3.5 rounded-xl border bg-white/75"
-              style={{ borderColor: `${data.gold}35` }}
+              className="p-3.5 rounded-xl border bg-white/85"
+              style={{ borderColor: `${data.gold}50` }}
             >
               🏛️ {data.venue}
             </div>
             <div
-              className="p-3.5 rounded-xl border bg-white/75"
-              style={{ borderColor: `${data.gold}35` }}
+              className="p-3.5 rounded-xl border bg-white/85"
+              style={{ borderColor: `${data.gold}50` }}
             >
               📍 {data.address}
             </div>
@@ -258,4 +271,4 @@ export function App() {
 }
 
 export default App;
-                                     
+                
