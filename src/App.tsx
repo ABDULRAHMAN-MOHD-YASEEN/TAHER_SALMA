@@ -1,4 +1,4 @@
-Import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 
 interface WeddingData {
   title: string;
@@ -258,4 +258,3 @@ export function App() {
 }
 
 export default App;
-                                     
